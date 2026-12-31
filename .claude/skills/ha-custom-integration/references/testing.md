@@ -1,6 +1,8 @@
 # Testing a custom integration
 
-Core tests use `tests/common.py` from the core repo. Custom integrations get the same fixtures from **pytest-homeassistant-custom-component** (PyPI), which is released for every HA version. Pin it to the version whose HA matches `requirements_dev.txt` (check `pip index versions pytest-homeassistant-custom-component` and the package's changelog, or let pip resolve `pytest-homeassistant-custom-component` alongside the pinned `homeassistant`). It pins its own `homeassistant`, so don't pin both to conflicting versions.
+Custom integrations get Home Assistant's own test fixtures and helpers from **pytest-homeassistant** (PyPI), maintained in the core repo ([README](https://github.com/home-assistant/core/tree/dev/packages/pytest-homeassistant)). It has the same version number as Home Assistant and pins it exactly, so use the same version as `homeassistant` in `requirements_dev.txt` and bump them together.
+
+It is available from 2026.11.0. For older versions, use its predecessor `pytest-homeassistant-custom-component`, which stopped at Home Assistant 2026.10.4 (import from `pytest_homeassistant_custom_component`, and add an autouse fixture requesting `enable_custom_integrations`). Never install both; their fixtures overlap.
 
 ## Layout
 
@@ -11,7 +13,16 @@ tests/
   test_config_flow.py
   test_init.py          # setup, unload, retry on failure
   test_sensor.py        # optional: snapshot_platform
-pyproject.toml / setup.cfg: asyncio_mode = "auto", testpaths = ["tests"]
+pyproject.toml          # pytest settings, see below
+```
+
+```toml
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# Let Home Assistant install its httpx alias before respx is imported.
+addopts = "-p no:respx"
 ```
 
 ## conftest.py
@@ -22,17 +33,9 @@ from collections.abc import Generator
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.example.const import DOMAIN
-
-pytest_plugins = "pytest_homeassistant_custom_component"
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Custom integrations are not loaded in tests unless enabled."""
-    yield
 
 
 @pytest.fixture
@@ -150,10 +153,10 @@ async def test_setup_retry_when_offline(hass, mock_client, mock_config_entry) ->
 
 ## Gotchas
 
-- `enable_custom_integrations` must be active, or HA says "Integration not found".
+- The plugin loads automatically and `hass` enables custom integrations by default, so neither `pytest_plugins` nor an `enable_custom_integrations` wrapper is needed.
 - Patch where the name is **used** (`custom_components.example.coordinator.Client`), not where it's defined (`library.Client`).
 - Don't assert on coordinator internals or call entity methods directly. Go through `hass.states` / `hass.services.async_call(..., blocking=True)`.
 - Time: use the `freezer` fixture + `async_fire_time_changed`, never patch `utcnow`.
 - After Probatio (2026.9), voluptuous error message strings differ. Don't assert on schema error text.
 - No network access in tests. pytest-socket blocks it, so unpatched clients fail loudly.
-- Run: `python -m pytest tests -q` (add `--cov=custom_components.example --cov-report=term-missing`).
+- Run: `python -m pytest tests -q` (for coverage, install `pytest-cov` and add `--cov=custom_components.example --cov-report=term-missing`).

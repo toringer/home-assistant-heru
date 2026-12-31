@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from homeassistant.core import HomeAssistant
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.heru.const import (
     CONF_DEVICE_NAME,
@@ -16,11 +16,6 @@ from custom_components.heru.const import (
 )
 
 from .fake_modbus import FakeModbusClient
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Let Home Assistant load the integration from custom_components."""
 
 
 @pytest.fixture

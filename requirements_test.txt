@@ -1,7 +1,7 @@
 -r requirements_dev.txt
-# Pins its own Home Assistant version. Pick the release that matches
-# homeassistant in requirements_dev.txt when that one is bumped.
-pytest-homeassistant-custom-component==0.13.371
+# Pins its own Home Assistant version. Use the same version as homeassistant
+# in requirements_dev.txt.
+pytest-homeassistant==2026.12.3
 # Versions this Home Assistant release was built with; without them pip picks newer,
 # incompatible ones. Bump the version in the URL together with homeassistant.
--c https://raw.githubusercontent.com/home-assistant/core/2026.10.0/homeassistant/package_constraints.txt
+-c https://raw.githubusercontent.com/home-assistant/core/2026.12.3/homeassistant/package_constraints.txt

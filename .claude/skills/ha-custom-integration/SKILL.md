@@ -88,7 +88,7 @@ When you're about to use an API you haven't verified in this session (a flow hel
 
 ### 4. Test
 
-Custom integrations test with `pytest-homeassistant-custom-component` (pin it to the version matching the dev HA version). See [references/testing.md](references/testing.md) for conftest, the config-flow test template and gotchas. Principles:
+Custom integrations test with `pytest-homeassistant` (pin it to the same version as the dev HA version). See [references/testing.md](references/testing.md) for conftest, the config-flow test template and gotchas. Principles:
 - Test through Home Assistant (`hass.config_entries.async_setup`, `hass.states.get`, `hass.services.async_call`). Patch the **library client where the integration imports it**, never the coordinator or entity internals.
 - Config flow: cover success, every error followed by recovery to success, and duplicate abort.
 - Run the tests you wrote. If they can't run in this environment, say so rather than implying they pass.
