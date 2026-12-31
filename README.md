@@ -23,6 +23,7 @@ Control and monitor your Östberg HERU energy recovery unit from Home Assistant 
 | ------------- | ------------- |
 |Boost input|1x00002|
 |Changeover active|3x00034|
+|Cooling alarm|1x00032|
 |Current cooling power|3x00031|
 |Current exhaust fan control voltage|3x00033|
 |Current exhaust fan power|3x00026|
@@ -52,7 +53,6 @@ Control and monitor your Östberg HERU energy recovery unit from Home Assistant 
 |Recycle efficiency|_Calculated_|
 |Room temperature (default disabled)|3x00008|
 |Rotor alarm|1x00011|
-|Setpoint max limit (Comfort)|4x00048|
 |Startup 1st phase|1x00028|
 |Startup 2nd phase|1x00029|
 |Supply air temperature|3x00003|
@@ -76,6 +76,7 @@ Control and monitor your Östberg HERU energy recovery unit from Home Assistant 
 | ------------- | ------------- |
 |Away mode|0x00004|
 |Boost mode|0x00003|
+|Cooler enabled|4x00069|
 |Heater enabled|4x00067|
 |Night cooling enabled|4x00019|
 |Overpressure mode|0x00002|
@@ -88,6 +89,7 @@ Control and monitor your Östberg HERU energy recovery unit from Home Assistant 
 |Night cooling exhaust high limit|4x00021|
 |Night cooling exhaust low limit|4x00022|
 |Night cooling indoor-outdoor diff. limit|4x00020|
+|Setpoint max limit (Comfort)|4x00048|
 
 ## Installation
 

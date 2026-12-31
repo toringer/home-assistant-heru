@@ -1,4 +1,5 @@
 """Support for Generic Modbus Thermostats."""
+
 import logging
 from typing import Any
 from custom_components.heru.entity import HeruEntity
@@ -55,9 +56,7 @@ class HeruThermostat(HeruEntity, ClimateEntity):
         current_temperature = property(
             lambda self: self._attr_native_current_temperature
         )
-        target_temperature = property(
-            lambda self: self._attr_native_target_temperature
-        )
+        target_temperature = property(lambda self: self._attr_native_target_temperature)
 
     def __init__(self, coordinator: CoordinatorEntity, idx, config_entry) -> None:
         """Initialize the modbus thermostat."""

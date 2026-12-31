@@ -4,7 +4,6 @@ import logging
 from typing import Any
 from homeassistant.core import HomeAssistant
 
-
 # pylint: disable=relative-beyond-top-level
 from ..const import (
     CONF_HOST_PORT,

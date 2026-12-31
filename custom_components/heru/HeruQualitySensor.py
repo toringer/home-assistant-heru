@@ -1,7 +1,12 @@
 """Sensor platform for HERU."""
+
 import logging
 
-from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorEntity,
+    SensorStateClass,
+)
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.const import EntityCategory
 from homeassistant.const import STATE_OFF
@@ -29,7 +34,14 @@ _LOGGER = logging.getLogger(__name__)
 class HeruQualitySensor(HeruEntity, SensorEntity):
     """HeruQualitySensor class. Models the 3 possible quality sensors."""
 
-    def __init__(self, coordinator: CoordinatorEntity, name, type_modbus_Address, value_modbus_Address, config_entry):
+    def __init__(
+        self,
+        coordinator: CoordinatorEntity,
+        name,
+        type_modbus_Address,
+        value_modbus_Address,
+        config_entry,
+    ):
         _LOGGER.debug("HeruQualitySensor.__init__()")
         idx = {
             "name": name,
@@ -45,7 +57,8 @@ class HeruQualitySensor(HeruEntity, SensorEntity):
         self.coordinator = coordinator
         self.value_type = ModbusClientMixin.convert_from_registers(
             [coordinator.get_register(type_modbus_Address)],
-            ModbusClientMixin.DATATYPE.INT16)
+            ModbusClientMixin.DATATYPE.INT16,
+        )
         self.idx = idx
         self.value_modbus_Address = value_modbus_Address
         self._attr_state_class = SensorStateClass.MEASUREMENT
@@ -75,11 +88,16 @@ class HeruQualitySensor(HeruEntity, SensorEntity):
 
         configured_type = ModbusClientMixin.convert_from_registers(
             [self.coordinator.get_register(self.idx["modbus_address"])],
-            ModbusClientMixin.DATATYPE.INT16)
+            ModbusClientMixin.DATATYPE.INT16,
+        )
         if self.value_type and configured_type == self.value_type:
-            value = ModbusClientMixin.convert_from_registers(
-                [self.coordinator.get_register(self.value_modbus_Address)],
-                ModbusClientMixin.DATATYPE.INT16) * self.idx["scale"]
+            value = (
+                ModbusClientMixin.convert_from_registers(
+                    [self.coordinator.get_register(self.value_modbus_Address)],
+                    ModbusClientMixin.DATATYPE.INT16,
+                )
+                * self.idx["scale"]
+            )
             return value
         return None
 

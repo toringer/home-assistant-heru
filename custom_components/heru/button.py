@@ -1,4 +1,5 @@
 """Button platform for HERU."""
+
 import logging
 
 from homeassistant.components.button import ButtonEntity
@@ -61,10 +62,22 @@ class HeruButtonSetTime(HeruButton):
         _LOGGER.debug("HeruButtonSetTime.async_press()")
 
         now = hass_now()
-        await self.coordinator.write_register_by_address("4x00400", now.year, refresh=False)
-        await self.coordinator.write_register_by_address("4x00401", now.month, refresh=False)
-        await self.coordinator.write_register_by_address("4x00402", now.day, refresh=False)
-        await self.coordinator.write_register_by_address("4x00403", now.hour, refresh=False)
-        await self.coordinator.write_register_by_address("4x00404", now.minute, refresh=False)
-        await self.coordinator.write_register_by_address("4x00405", now.second, refresh=False)
+        await self.coordinator.write_register_by_address(
+            "4x00400", now.year, refresh=False
+        )
+        await self.coordinator.write_register_by_address(
+            "4x00401", now.month, refresh=False
+        )
+        await self.coordinator.write_register_by_address(
+            "4x00402", now.day, refresh=False
+        )
+        await self.coordinator.write_register_by_address(
+            "4x00403", now.hour, refresh=False
+        )
+        await self.coordinator.write_register_by_address(
+            "4x00404", now.minute, refresh=False
+        )
+        await self.coordinator.write_register_by_address(
+            "4x00405", now.second, refresh=False
+        )
         await self.coordinator.async_request_refresh()

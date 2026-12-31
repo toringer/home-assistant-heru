@@ -1,4 +1,5 @@
 """Binary Sensor platform for HERU."""
+
 import logging
 
 from homeassistant.components.binary_sensor import BinarySensorEntity

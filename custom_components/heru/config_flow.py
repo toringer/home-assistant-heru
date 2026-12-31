@@ -1,4 +1,5 @@
 """Adds config flow for HERU."""
+
 import logging
 from typing import Any, Optional
 from custom_components.heru.helpers.config_flow import FlowValidator
@@ -22,7 +23,6 @@ from .const import (
     MAX_SCAN_INTERVAL,
     MIN_SCAN_INTERVAL,
 )
-
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -74,7 +74,7 @@ class HeruIqcConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             vol.Required(CONF_DEVICE_NAME): cv.string,
             vol.Required(CONF_HOST_NAME): cv.string,
             vol.Required(CONF_HOST_PORT, default=502): cv.positive_int,
-            vol.Required(CONF_FAN_CONTROL, default=False): cv.boolean
+            vol.Required(CONF_FAN_CONTROL, default=False): cv.boolean,
         }
 
         return self.async_show_form(

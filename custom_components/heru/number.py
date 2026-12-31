@@ -1,4 +1,5 @@
 """Button platform for HERU."""
+
 import logging
 
 from homeassistant.components.number import NumberEntity, NumberDeviceClass
@@ -65,4 +66,6 @@ class HeruNumber(HeruEntity, NumberEntity):
         """Update the current value."""
         _LOGGER.debug("HeruButton.async_set_native_value()")
         native_value = int(value / self.scale)
-        await self.coordinator.write_register_by_address(self.modbus_address, native_value)
+        await self.coordinator.write_register_by_address(
+            self.modbus_address, native_value
+        )

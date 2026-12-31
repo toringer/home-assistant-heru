@@ -1,7 +1,12 @@
 """Sensor platform for HERU."""
+
 import logging
 
-from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorEntity,
+    SensorStateClass,
+)
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.const import EntityCategory
 from homeassistant.const import STATE_OFF
@@ -41,9 +46,15 @@ async def async_setup_entry(
     sensors.append(HeruLastSeenSensor(coordinator, entry))
     sensors.append(HeruRecycleEfficiencySensor(coordinator, entry))
     sensors.append(HeruRecoveryModeSensor(coordinator, entry))
-    sensors.append(HeruQualitySensor(coordinator, "Quality sensor 1", "3x00041", "3x00042", entry))
-    sensors.append(HeruQualitySensor(coordinator, "Quality sensor 2", "3x00043", "3x00044", entry))
-    sensors.append(HeruQualitySensor(coordinator, "Quality sensor 3", "3x00045", "3x00046", entry))
+    sensors.append(
+        HeruQualitySensor(coordinator, "Quality sensor 1", "3x00041", "3x00042", entry)
+    )
+    sensors.append(
+        HeruQualitySensor(coordinator, "Quality sensor 2", "3x00043", "3x00044", entry)
+    )
+    sensors.append(
+        HeruQualitySensor(coordinator, "Quality sensor 3", "3x00045", "3x00046", entry)
+    )
     async_add_devices(sensors)
 
 
@@ -65,7 +76,9 @@ class HeruSensor(HeruEntity, SensorEntity):
         self._attr_entity_category = self.idx["entity_category"]
 
         if "entity_registry_enabled_default" in self.idx:
-            self._attr_entity_registry_enabled_default = self.idx["entity_registry_enabled_default"]
+            self._attr_entity_registry_enabled_default = self.idx[
+                "entity_registry_enabled_default"
+            ]
 
         self._attr_native_value = self._get_value()
 
@@ -77,7 +90,9 @@ class HeruSensor(HeruEntity, SensorEntity):
             return None
 
         if self.idx["register_type"] == INPUT_REGISTERS:
-            value = ModbusClientMixin.convert_from_registers([value], ModbusClientMixin.DATATYPE.INT16)
+            value = ModbusClientMixin.convert_from_registers(
+                [value], ModbusClientMixin.DATATYPE.INT16
+            )
 
             if self._attr_device_class == SensorDeviceClass.ENUM:
                 return self._attr_options[value]
@@ -168,9 +183,27 @@ class HeruRecycleEfficiencySensor(HeruEntity, SensorEntity):
 
     def _get_value(self):
         """Get the value from the coordinator"""
-        heat_recovery_temperature = ModbusClientMixin.convert_from_registers([self.coordinator.get_register("3x00007")], ModbusClientMixin.DATATYPE.INT16) * 0.1
-        outdoor_temperature = ModbusClientMixin.convert_from_registers([self.coordinator.get_register("3x00002")], ModbusClientMixin.DATATYPE.INT16) * 0.1
-        extract_air_temperature = ModbusClientMixin.convert_from_registers([self.coordinator.get_register("3x00004")], ModbusClientMixin.DATATYPE.INT16) * 0.1
+        heat_recovery_temperature = (
+            ModbusClientMixin.convert_from_registers(
+                [self.coordinator.get_register("3x00007")],
+                ModbusClientMixin.DATATYPE.INT16,
+            )
+            * 0.1
+        )
+        outdoor_temperature = (
+            ModbusClientMixin.convert_from_registers(
+                [self.coordinator.get_register("3x00002")],
+                ModbusClientMixin.DATATYPE.INT16,
+            )
+            * 0.1
+        )
+        extract_air_temperature = (
+            ModbusClientMixin.convert_from_registers(
+                [self.coordinator.get_register("3x00004")],
+                ModbusClientMixin.DATATYPE.INT16,
+            )
+            * 0.1
+        )
         _LOGGER.debug(
             "Recycle efficiency: %s, %s, %s",
             heat_recovery_temperature,
@@ -178,7 +211,10 @@ class HeruRecycleEfficiencySensor(HeruEntity, SensorEntity):
             extract_air_temperature,
         )
         try:
-            factor = ((heat_recovery_temperature - outdoor_temperature) / (extract_air_temperature - outdoor_temperature)) * 100
+            factor = (
+                (heat_recovery_temperature - outdoor_temperature)
+                / (extract_air_temperature - outdoor_temperature)
+            ) * 100
             return round(factor, 2)
         except Exception:
             return 0
@@ -234,7 +270,9 @@ class HeruRecoveryModeSensor(HeruEntity, SensorEntity):
             self._attr_native_value = None
             self._attr_icon = ICON_EXCHANGE
             return
-        power = ModbusClientMixin.convert_from_registers([raw], ModbusClientMixin.DATATYPE.INT16)
+        power = ModbusClientMixin.convert_from_registers(
+            [raw], ModbusClientMixin.DATATYPE.INT16
+        )
         if power > 0:
             mode = self.MODE_HEAT
         elif power < 0:

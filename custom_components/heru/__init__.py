@@ -1,4 +1,5 @@
 """HERU integration"""
+
 import logging
 import asyncio
 from custom_components.heru.helpers.general import get_parameter

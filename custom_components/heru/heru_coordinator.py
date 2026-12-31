@@ -9,7 +9,13 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from pymodbus.client import AsyncModbusTcpClient
 from pymodbus.exceptions import ModbusException
 
-from .const import CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL, DEFAULT_SLAVE, DOMAIN, NAME
+from .const import (
+    CONF_SCAN_INTERVAL,
+    DEFAULT_SCAN_INTERVAL,
+    DEFAULT_SLAVE,
+    DOMAIN,
+    NAME,
+)
 from .helpers.general import get_parameter
 
 _LOGGER = logging.getLogger(__name__)
@@ -30,7 +36,11 @@ class HeruCoordinator(DataUpdateCoordinator):
             name=NAME,
             # Polling interval. Will only be polled if there are subscribers.
             update_interval=timedelta(
-                seconds=int(get_parameter(config_entry, CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL))
+                seconds=int(
+                    get_parameter(
+                        config_entry, CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
+                    )
+                )
             ),
         )
         self.client = client
@@ -50,7 +60,9 @@ class HeruCoordinator(DataUpdateCoordinator):
         elif modbus_address.startswith("4x"):
             return self._holding_registers.get(modbus_address)
         else:
-            raise ValueError(f"Invalid modbus address format: {modbus_address}. Must start with 0x, 1x, 3x, or 4x.")
+            raise ValueError(
+                f"Invalid modbus address format: {modbus_address}. Must start with 0x, 1x, 3x, or 4x."
+            )
 
     async def _async_update_data(self):
         """Fetch data from API endpoint."""
@@ -64,7 +76,9 @@ class HeruCoordinator(DataUpdateCoordinator):
 
                 # Read coils efficiently - group consecutive addresses
                 # 0x00001 - 0x00007 (addresses 0-6)
-                coils_result = await self.client.read_coils(0, count=7, device_id=DEFAULT_SLAVE)
+                coils_result = await self.client.read_coils(
+                    0, count=7, device_id=DEFAULT_SLAVE
+                )
                 for i, bit in enumerate(coils_result.bits):
                     coil_address = f"0x{str(i + 1).zfill(5)}"
                     self._coils[coil_address] = bit
@@ -80,13 +94,17 @@ class HeruCoordinator(DataUpdateCoordinator):
 
                 # Read input registers efficiently - group consecutive addresses
                 # 3x00001 - 3x00034 (addresses 0-33) - valid range
-                result = await self.client.read_input_registers(0, count=34, device_id=DEFAULT_SLAVE)
+                result = await self.client.read_input_registers(
+                    0, count=34, device_id=DEFAULT_SLAVE
+                )
                 for i, register in enumerate(result.registers):
                     input_address = f"3x{str(i + 1).zfill(5)}"
                     self._input_registers[input_address] = register
 
                 # 3x00041 - 3x00046 (addresses 40-45) - valid range
-                result = await self.client.read_input_registers(40, count=6, device_id=DEFAULT_SLAVE)
+                result = await self.client.read_input_registers(
+                    40, count=6, device_id=DEFAULT_SLAVE
+                )
                 for i, register in enumerate(result.registers):
                     input_address = f"3x{str(40 + i + 1).zfill(5)}"
                     self._input_registers[input_address] = register
@@ -104,7 +122,9 @@ class HeruCoordinator(DataUpdateCoordinator):
         except Exception as err:
             raise UpdateFailed(f"Error communicating with unit: {err}")
 
-    async def write_register_by_address(self, modbus_address: str, value: int, refresh: bool = True):
+    async def write_register_by_address(
+        self, modbus_address: str, value: int, refresh: bool = True
+    ):
         """Write to modbus register by modbus address (e.g., '4x00002')."""
         # Convert modbus_address (e.g., "4x00002") to numeric address (1)
         numeric_addr = int(modbus_address.replace("4x", "")) - 1
@@ -114,7 +134,9 @@ class HeruCoordinator(DataUpdateCoordinator):
             refresh,
         )
 
-    async def write_coil_by_address(self, modbus_address: str, value, refresh: bool = True):
+    async def write_coil_by_address(
+        self, modbus_address: str, value, refresh: bool = True
+    ):
         """Write to modbus coil by modbus address (e.g., '0x00001')."""
         # Convert modbus_address (e.g., "0x00001") to numeric address (0)
         numeric_addr = int(modbus_address.replace("0x", "")) - 1
@@ -138,7 +160,10 @@ class HeruCoordinator(DataUpdateCoordinator):
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="write_failed",
-                translation_placeholders={"address": modbus_address, "error": str(result)},
+                translation_placeholders={
+                    "address": modbus_address,
+                    "error": str(result),
+                },
             )
         if refresh:
             # Debounced, so several writes in a row lead to one poll instead of one each

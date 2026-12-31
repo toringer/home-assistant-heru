@@ -1,4 +1,5 @@
 """Fan"""
+
 import logging
 from custom_components.heru.entity import HeruEntity
 
@@ -19,6 +20,7 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 
+
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: ConfigType,
@@ -36,6 +38,7 @@ async def async_setup_entry(
         for fan in HERU_FANS:
             fans.append(HeruFan(coordinator, fan, entry))
         async_add_devices(fans)
+
 
 class HeruFan(HeruEntity, FanEntity):
     """Representation of a modbus controlled Heru Fan."""
@@ -73,7 +76,9 @@ class HeruFan(HeruEntity, FanEntity):
 
     async def async_set_percentage(self, percentage: int) -> None:
         """Set the speed percentage of the fan."""
-        await self.coordinator.write_register_by_address(self.modbus_address_set, percentage)
+        await self.coordinator.write_register_by_address(
+            self.modbus_address_set, percentage
+        )
 
         # Update directly after writing, the actual value will be set on the next update from the coordinator
         self._attr_percentage = percentage

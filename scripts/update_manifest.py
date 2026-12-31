@@ -1,4 +1,5 @@
 """Update the manifest file."""
+
 import json
 import os
 import sys
@@ -12,9 +13,7 @@ def update_manifest():
             version = sys.argv[index + 1]
 
     # pylint: disable=unspecified-encoding
-    with open(
-        f"{os.getcwd()}/custom_components/heru/manifest.json"
-    ) as manifestfile:
+    with open(f"{os.getcwd()}/custom_components/heru/manifest.json") as manifestfile:
         manifest = json.load(manifestfile)
 
     manifest["version"] = version

@@ -1,4 +1,5 @@
 """HERU Entity class"""
+
 import logging
 from custom_components.heru.helpers.general import get_parameter, unique_id_prefix
 from homeassistant.helpers.entity import Entity

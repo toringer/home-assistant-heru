@@ -5,7 +5,6 @@ import logging
 from typing import Any
 from homeassistant.config_entries import ConfigEntry
 
-
 _LOGGER = logging.getLogger(__name__)
 
 

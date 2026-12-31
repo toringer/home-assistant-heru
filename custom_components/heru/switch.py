@@ -1,4 +1,5 @@
 """Switch platform for HERU."""
+
 import logging
 from typing import Any
 
@@ -63,9 +64,13 @@ class HeruSwitch(HeruEntity, SwitchEntity):
         """Turn the entity on."""
         _LOGGER.debug("HeruSwitch.async_turn_on()")
         if self.register_type == COIL:
-            result = await self.coordinator.write_coil_by_address(self.modbus_address, True)
+            result = await self.coordinator.write_coil_by_address(
+                self.modbus_address, True
+            )
         elif self.register_type == HOLDING_REGISTERS:
-            result = await self.coordinator.write_register_by_address(self.modbus_address, 1)
+            result = await self.coordinator.write_register_by_address(
+                self.modbus_address, 1
+            )
         self._attr_is_on = True
         self.async_write_ha_state()
         _LOGGER.debug("async_turn_on: %s", result)
@@ -74,9 +79,13 @@ class HeruSwitch(HeruEntity, SwitchEntity):
         """Turn the entity off."""
         _LOGGER.debug("HeruSwitch.async_turn_off()")
         if self.register_type == COIL:
-            result = await self.coordinator.write_coil_by_address(self.modbus_address, False)
+            result = await self.coordinator.write_coil_by_address(
+                self.modbus_address, False
+            )
         elif self.register_type == HOLDING_REGISTERS:
-            result = await self.coordinator.write_register_by_address(self.modbus_address, 0)
+            result = await self.coordinator.write_register_by_address(
+                self.modbus_address, 0
+            )
         self._attr_is_on = False
         self.async_write_ha_state()
         _LOGGER.debug("async_turn_off: %s", result)
