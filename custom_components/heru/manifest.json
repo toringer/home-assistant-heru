@@ -5,6 +5,9 @@
     "@toringer"
   ],
   "config_flow": true,
+  "connectivity": [
+    "modbus"
+  ],
   "dependencies": [],
   "documentation": "https://github.com/toringer/home-assistant-heru/",
   "iot_class": "local_polling",

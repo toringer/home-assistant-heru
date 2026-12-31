@@ -9,6 +9,7 @@ NAME = "HERU"
 DOMAIN = "heru"
 DOMAIN_DATA = f"{DOMAIN}_data"
 VERSION = "0.1.0"
+MANUFACTURER = "Östberg"
 
 # Icon
 ICON_FAN = "mdi:fan"
