@@ -40,14 +40,12 @@ async def test_recycle_efficiency(hass, client, setup_entry) -> None:
     assert float(state.state) == pytest.approx(75)
 
 
-async def test_enum_and_alarm(hass, client, config_entry) -> None:
-    """Enum registers map to options, and discrete inputs to on/off."""
-    client.registers.update({"3x00023": 2, "4x00012": 1, "1x00010": True})
+async def test_enum(hass, client, config_entry) -> None:
+    """Enum registers map to options."""
+    client.registers.update({"3x00023": 2, "4x00012": 1})
     await setup(hass, config_entry)
     assert hass.states.get("sensor.heru_current_supply_fan_step").state == "Standard"
     assert hass.states.get("sensor.heru_temperature_regulation_mode").state == "Extract"
-    assert hass.states.get("sensor.heru_fire_alarm").state == "on"
-    assert hass.states.get("sensor.heru_rotor_alarm").state == "off"
 
 
 async def test_quality_sensor(hass, client, config_entry) -> None:

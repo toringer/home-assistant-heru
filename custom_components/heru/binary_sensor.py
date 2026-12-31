@@ -8,7 +8,6 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import (
-    DISCRETE_INPUTS,
     DOMAIN,
     HERU_BINARY_SENSORS,
 )
@@ -33,24 +32,19 @@ async def async_setup_entry(
 
 
 class HeruBinarySensor(HeruEntity, BinarySensorEntity):
-    """HERU binary sensor class for discrete inputs."""
+    """HERU binary sensor class."""
 
     def __init__(self, coordinator: CoordinatorEntity, idx, config_entry):
         _LOGGER.debug("HeruBinarySensor.__init__()")
         super().__init__(coordinator, idx, config_entry)
-        self.coordinator = coordinator
-        self.idx = idx
-        self.name = self.idx["name"]
-        self.modbus_address = self.idx["modbus_address"]
-        self.register_type = self.idx["register_type"]
-        self._attr_device_class = self.idx.get("device_class", None)
+        self._attr_device_class = self.idx["device_class"]
         self._attr_entity_category = self.idx["entity_category"]
         self._attr_is_on = self._get_value()
 
     def _get_value(self):
         """Get the value from the coordinator"""
-        value = self.coordinator.get_register(self.modbus_address)
-        return bool(value)
+        value = self.coordinator.get_register(self.idx["modbus_address"])
+        return None if value is None else bool(value)
 
     @callback
     def _handle_coordinator_update(self) -> None:

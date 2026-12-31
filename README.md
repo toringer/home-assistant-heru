@@ -21,9 +21,6 @@ Control and monitor your Östberg HERU energy recovery unit from Home Assistant 
 ### Sensors
 | Sensor  | Modbus register |
 | ------------- | ------------- |
-|Boost input|1x00002|
-|Changeover active|3x00034|
-|Cooling alarm|1x00032|
 |Current cooling power|3x00031|
 |Current exhaust fan control voltage|3x00033|
 |Current exhaust fan power|3x00026|
@@ -36,32 +33,41 @@ Control and monitor your Östberg HERU energy recovery unit from Home Assistant 
 |Current supply fan speed|3x00027|
 |Current supply fan step|3x00023|
 |Exhaust air temperature|3x00005|
-|Exhaust fan alarm|1x00022|
 |Extract air temperature|3x00004|
 |Filter days left|3x00020|
-|Filter timer alarm|1x00025|
-|Fire alarm|1x00010|
 |Heat recovery temperature|3x00007|
 |Last seen|_Calculated_|
-|Night cooling active|1x00038|
 |Outdoor temperature | 3x00002  |
-|Overpressure input|1x00003|
 |Quality sensor 1[^1]|3x00042|
 |Quality sensor 2[^1]|3x00044|
 |Quality sensor 3[^1]|3x00046|
 |Recovery mode (Off, Heat, Cold)[^2]|_Calculated_ (3x00030)|
 |Recycle efficiency|_Calculated_|
 |Room temperature (default disabled)|3x00008|
-|Rotor alarm|1x00011|
-|Startup 1st phase|1x00028|
-|Startup 2nd phase|1x00029|
 |Supply air temperature|3x00003|
-|Supply fan alarm|1x00021|
 |Temperature regulation mode|4x00012|
 
 [^1]: When a physical quality sensors is installed in the HERU, the Home Assistant component must be reloaded to allow the sensors unit of measurements to be reset.
 
 [^2]: Since HERU firmware 1.10, the recovery power is in the range -100 to 100 %: positive during heat recovery and negative during cold recovery (the IQC display shows a blue fan symbol). *Recovery mode* shows the direction.
+
+### Binary sensors
+| Binary sensor  | Modbus register |
+| ------------- | ------------- |
+|Boost input|1x00002|
+|Changeover active|3x00034|
+|Cooling alarm|1x00032|
+|Exhaust fan alarm|1x00022|
+|Filter timer alarm|1x00025|
+|Fire alarm|1x00010|
+|Night cooling active|1x00038|
+|Overpressure input|1x00003|
+|Rotor alarm|1x00011|
+|Startup 1st phase|1x00028|
+|Startup 2nd phase|1x00029|
+|Supply fan alarm|1x00021|
+
+These were previously regular sensors. Automations, dashboards and templates that use for example `sensor.heru_fire_alarm` must be changed to `binary_sensor.heru_fire_alarm`. The states are still `on` and `off`. The old sensors are removed automatically, and their history is not carried over.
 
 ### Buttons
 | Button  | Modbus register |

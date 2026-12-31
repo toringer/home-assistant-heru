@@ -9,8 +9,6 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.const import EntityCategory
-from homeassistant.const import STATE_OFF
-from homeassistant.const import STATE_ON
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
@@ -20,13 +18,11 @@ from pymodbus.client.mixin import ModbusClientMixin
 from custom_components.heru.HeruQualitySensor import HeruQualitySensor
 
 from .const import (
-    DISCRETE_INPUTS,
     DOMAIN,
     HERU_SENSORS,
     ICON_EXCHANGE,
     HOLDING_REGISTERS,
     INPUT_REGISTERS,
-    INPUT_REGISTERS_BINARY,
 )
 from .entity import HeruEntity
 
@@ -100,16 +96,6 @@ class HeruSensor(HeruEntity, SensorEntity):
             if "precision" in self.idx and self.idx["precision"] is not None:
                 return round(scaled_value, self.idx["precision"])
             return scaled_value
-        if self.idx["register_type"] == INPUT_REGISTERS_BINARY:
-            if value == 0:
-                return STATE_OFF
-            else:
-                return STATE_ON
-        if self.idx["register_type"] == DISCRETE_INPUTS:
-            if value is False:
-                return STATE_OFF
-            else:
-                return STATE_ON
         if self.idx["register_type"] == HOLDING_REGISTERS:
             if self._attr_device_class == SensorDeviceClass.ENUM:
                 return self._attr_options[value]

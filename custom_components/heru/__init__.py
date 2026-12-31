@@ -2,11 +2,12 @@
 
 import logging
 import asyncio
-from custom_components.heru.helpers.general import get_parameter
+from custom_components.heru.helpers.general import get_parameter, unique_id_prefix
 from custom_components.heru.heru_coordinator import HeruCoordinator
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.typing import ConfigType
 
 from pymodbus.client import (
@@ -17,7 +18,9 @@ from .const import (
     CONF_HOST_NAME,
     CONF_HOST_PORT,
     DOMAIN,
+    HERU_BINARY_SENSORS,
     PLATFORMS,
+    SENSOR,
 )
 
 _LOGGER: logging.Logger = logging.getLogger(__package__)
@@ -28,6 +31,22 @@ async def async_setup(
 ):  # pylint: disable=unused-argument
     """Set up this integration using YAML is not supported."""
     return True
+
+
+@callback
+def async_remove_old_sensors(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Remove the sensors that have become binary sensors.
+
+    An entity can't change domain, so the old ones would stay as unavailable.
+    """
+    registry = er.async_get(hass)
+    prefix = unique_id_prefix(get_parameter(entry, CONF_HOST_NAME))
+    for idx in HERU_BINARY_SENSORS:
+        entity_id = registry.async_get_entity_id(
+            SENSOR, DOMAIN, f"{prefix}_{idx['modbus_address']}"
+        )
+        if entity_id is not None:
+            registry.async_remove(entity_id)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
@@ -45,6 +64,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
 
     hass.data[DOMAIN]["coordinator"] = coordinator
 
+    async_remove_old_sensors(hass, entry)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     entry.async_on_unload(entry.add_update_listener(async_reload_entry))
