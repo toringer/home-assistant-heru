@@ -2,7 +2,7 @@
 
 import logging
 
-from homeassistant.components.number import NumberEntity, NumberDeviceClass
+from homeassistant.components.number import NumberEntity
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
@@ -30,14 +30,13 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_devices):
 class HeruNumber(HeruEntity, NumberEntity):
     """HERU number class."""
 
-    _attr_device_class = NumberDeviceClass.TEMPERATURE
-
     def __init__(self, coordinator: CoordinatorEntity, idx, config_entry):
         _LOGGER.debug("HeruNumber.__init__()")
         super().__init__(coordinator, idx, config_entry)
         self.coordinator = coordinator
         self.modbus_address = self.idx["modbus_address"]
         self.scale = self.idx["scale"]
+        self._attr_device_class = self.idx["device_class"]
         self._attr_native_value = 0
         self._attr_native_step = 1
         self._attr_native_min_value = idx["min_value"]

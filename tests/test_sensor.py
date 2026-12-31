@@ -56,3 +56,38 @@ async def test_quality_sensor(hass, client, config_entry) -> None:
     assert float(state.state) == 640
     assert state.attributes["unit_of_measurement"] == "ppm"
     assert hass.states.get("sensor.heru_quality_sensor_2") is None
+
+
+@pytest.mark.parametrize(
+    ("name", "address", "raw", "expected", "unit", "device_class"),
+    [
+        ("current_supply_fan_power", "3x00025", 60, 60, "%", None),
+        ("current_exhaust_fan_power", "3x00026", 60, 60, "%", None),
+        ("current_supply_fan_speed", "3x00027", 1500, 1500, "rpm", None),
+        ("current_exhaust_fan_speed", "3x00028", 1500, 1500, "rpm", None),
+        ("current_cooling_power", "3x00031", 255, 100, "%", None),
+        ("current_supply_fan_control_voltage", "3x00032", 65, 6.5, "V", "voltage"),
+        ("current_exhaust_fan_control_voltage", "3x00033", 65, 6.5, "V", "voltage"),
+    ],
+)
+async def test_measurements(
+    hass, client, config_entry, name, address, raw, expected, unit, device_class
+) -> None:
+    """Measurements get long-term statistics and the right device class."""
+    client.registers[address] = raw
+    await setup(hass, config_entry)
+    state = hass.states.get(f"sensor.heru_{name}")
+    assert float(state.state) == pytest.approx(expected)
+    assert state.attributes["unit_of_measurement"] == unit
+    assert state.attributes["state_class"] == "measurement"
+    assert state.attributes.get("device_class") == device_class
+
+
+async def test_filter_days_left(hass, client, config_entry) -> None:
+    """The filter timer is a duration in days."""
+    client.registers["3x00020"] = 120
+    await setup(hass, config_entry)
+    state = hass.states.get("sensor.heru_filter_days_left")
+    assert float(state.state) == 120
+    assert state.attributes["unit_of_measurement"] == "d"
+    assert state.attributes["device_class"] == "duration"

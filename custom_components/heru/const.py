@@ -3,6 +3,7 @@
 from homeassistant.const import EntityCategory, Platform
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
+from homeassistant.components.number import NumberDeviceClass
 
 NAME = "HERU"
 DOMAIN = "heru"
@@ -140,7 +141,7 @@ HERU_SENSORS = [
         "icon": ICON_FAN,
         "unit_of_measurement": "%",
         "device_class": None,
-        "state_class": None,
+        "state_class": SensorStateClass.MEASUREMENT,
         "entity_category": None,
         "register_type": INPUT_REGISTERS,
     },
@@ -151,7 +152,7 @@ HERU_SENSORS = [
         "icon": ICON_FAN,
         "unit_of_measurement": "rpm",
         "device_class": None,
-        "state_class": None,
+        "state_class": SensorStateClass.MEASUREMENT,
         "entity_category": None,
         "register_type": INPUT_REGISTERS,
     },
@@ -161,8 +162,8 @@ HERU_SENSORS = [
         "scale": 0.1,
         "icon": ICON_FAN,
         "unit_of_measurement": "V",
-        "device_class": None,
-        "state_class": None,
+        "device_class": SensorDeviceClass.VOLTAGE,
+        "state_class": SensorStateClass.MEASUREMENT,
         "entity_category": None,
         "register_type": INPUT_REGISTERS,
     },
@@ -186,7 +187,7 @@ HERU_SENSORS = [
         "icon": ICON_HEAT_WAVE,
         "unit_of_measurement": "%",
         "device_class": None,
-        "state_class": None,
+        "state_class": SensorStateClass.MEASUREMENT,
         "entity_category": None,
         "register_type": INPUT_REGISTERS,
     },
@@ -197,7 +198,7 @@ HERU_SENSORS = [
         "icon": ICON_FAN,
         "unit_of_measurement": "%",
         "device_class": None,
-        "state_class": None,
+        "state_class": SensorStateClass.MEASUREMENT,
         "entity_category": None,
         "register_type": INPUT_REGISTERS,
     },
@@ -208,7 +209,7 @@ HERU_SENSORS = [
         "icon": ICON_FAN,
         "unit_of_measurement": "rpm",
         "device_class": None,
-        "state_class": None,
+        "state_class": SensorStateClass.MEASUREMENT,
         "entity_category": None,
         "register_type": INPUT_REGISTERS,
     },
@@ -218,8 +219,8 @@ HERU_SENSORS = [
         "scale": 0.1,
         "icon": ICON_FAN,
         "unit_of_measurement": "V",
-        "device_class": None,
-        "state_class": None,
+        "device_class": SensorDeviceClass.VOLTAGE,
+        "state_class": SensorStateClass.MEASUREMENT,
         "entity_category": None,
         "register_type": INPUT_REGISTERS,
     },
@@ -264,8 +265,8 @@ HERU_SENSORS = [
         "modbus_address": "3x00020",
         "scale": 1,
         "icon": ICON_CALENDAR,
-        "unit_of_measurement": "days",
-        "device_class": None,
+        "unit_of_measurement": "d",
+        "device_class": SensorDeviceClass.DURATION,
         "state_class": None,
         "entity_category": None,
         "register_type": INPUT_REGISTERS,
@@ -394,6 +395,7 @@ HERU_NUMBERS = [
         "max_value": 10,
         "icon": ICON_THERMOMETER,
         "unit_of_measurement": "°C",
+        "device_class": NumberDeviceClass.TEMPERATURE_DELTA,
     },
     {
         "name": "Night cooling exhaust high limit",
@@ -404,6 +406,7 @@ HERU_NUMBERS = [
         "max_value": 40,
         "icon": ICON_THERMOMETER,
         "unit_of_measurement": "°C",
+        "device_class": NumberDeviceClass.TEMPERATURE,
     },
     {
         "name": "Night cooling exhaust low limit",
@@ -414,6 +417,7 @@ HERU_NUMBERS = [
         "max_value": 35,
         "icon": ICON_THERMOMETER,
         "unit_of_measurement": "°C",
+        "device_class": NumberDeviceClass.TEMPERATURE,
     },
     {
         "name": "Setpoint max limit (Comfort)",
@@ -423,6 +427,7 @@ HERU_NUMBERS = [
         "max_value": 40,
         "icon": ICON_THERMOMETER,
         "unit_of_measurement": "°C",
+        "device_class": NumberDeviceClass.TEMPERATURE,
     },
 ]
 

@@ -1,6 +1,6 @@
 {
     "name": "HERU",
-    "homeassistant": "2025.9.0",
+    "homeassistant": "2026.3.0",
     "zip_release": true,
     "filename": "heru.zip",
     "render_readme": true
