@@ -8,7 +8,9 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 
 from .const import (
+    CONF_FAN_CONTROL,
     DOMAIN,
+    HERU_FAN_CONTROL_NUMBERS,
     HERU_NUMBERS,
 )
 from .entity import HeruEntity
@@ -21,8 +23,12 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_devices):
     _LOGGER.debug("Heru.number.py")
     coordinator = hass.data[DOMAIN]["coordinator"]
 
+    descriptions = list(HERU_NUMBERS)
+    if entry.data.get(CONF_FAN_CONTROL, False):
+        descriptions += HERU_FAN_CONTROL_NUMBERS
+
     numbers = []
-    for number in HERU_NUMBERS:
+    for number in descriptions:
         numbers.append(HeruNumber(coordinator, number, entry))
     async_add_devices(numbers)
 
