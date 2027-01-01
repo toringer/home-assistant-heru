@@ -92,10 +92,14 @@ These were previously regular sensors. Automations, dashboards and templates tha
 ### Numbers
 | Number  | Modbus register |
 | ------------- | ------------- |
+|Max exhaust fan speed ¹|4x00006|
+|Min exhaust fan speed ¹|4x00005|
 |Night cooling exhaust high limit|4x00021|
 |Night cooling exhaust low limit|4x00022|
 |Night cooling indoor-outdoor diff. limit|4x00020|
 |Setpoint max limit (Comfort)|4x00048|
+
+¹ Only created when the `Enable Fan Control` option is enabled, see [Fan Control](#fan-control).
 
 ## Installation
 
@@ -156,6 +160,15 @@ There are some quirks when using the fan control that are important to understan
 If using the fan control it is recommended to not use the HERU unit's built-in
 modes (boost, away, night cooling) and instead use Home Assistant automations to
 fully control the fan speeds.
+
+### Min and Max fan speeds
+
+With fan control enabled the entry also gets the numbers `Min exhaust fan speed`
+and `Max exhaust fan speed`. These are the Min and Max fan steps from the installer
+menu of the remote (`Service` -> `Installation` -> `Fan regulation`). Away mode uses
+the Min step, boost mode the Max step, and a schedule program can use either.
+Only the exhaust value can be set: the unit derives the supply fan speed of each
+step from the ratio between the standard supply and exhaust fan speeds.
 
 [releases-shield]: https://img.shields.io/github/v/release/toringer/home-assistant-heru?style=flat-square
 [releases]: https://github.com/toringer/home-assistant-heru/releases

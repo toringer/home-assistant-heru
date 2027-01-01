@@ -433,6 +433,39 @@ HERU_NUMBERS = [
 ]
 
 
+# Numbers that are only created when fan control is enabled. They are set in the
+# installer menu of the remote (Service -> Installation -> Fan regulation).
+HERU_FAN_CONTROL_NUMBERS = [
+    {
+        "name": "Min exhaust fan speed",
+        "modbus_address": "4x00005",
+        "scale": 1,
+        # "Min exhaust fan speed, EC" in the register map. Away mode and
+        # schedule programs with fan speed Min use it. The unit sets the supply
+        # fan from the ratio of the standard fan speeds. The map allows 0-100;
+        # 0 would stop the exhaust fan.
+        "min_value": 10,
+        "max_value": 100,
+        "icon": ICON_FAN,
+        "unit_of_measurement": "%",
+        "device_class": None,
+    },
+    {
+        "name": "Max exhaust fan speed",
+        "modbus_address": "4x00006",
+        "scale": 1,
+        # "Max exhaust fan speed, EC" in the register map. Boost mode and
+        # schedule programs with fan speed Max use it. The unit sets the supply
+        # fan from the ratio of the standard fan speeds.
+        "min_value": 10,
+        "max_value": 100,
+        "icon": ICON_FAN,
+        "unit_of_measurement": "%",
+        "device_class": None,
+    },
+]
+
+
 HERU_BUTTONS = [
     {
         "name": "Clear Alarms",
