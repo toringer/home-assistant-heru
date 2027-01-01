@@ -51,6 +51,8 @@ Control and monitor your Östberg HERU energy recovery unit from Home Assistant 
 
 [^2]: Since HERU firmware 1.10, the recovery power is in the range -100 to 100 %: positive during heat recovery and negative during cold recovery (the IQC display shows a blue fan symbol). *Recovery mode* shows the direction.
 
+[^3]: Only created when the `Enable Fan Control` option is enabled, see [Fan Control](#fan-control).
+
 ### Binary sensors
 | Binary sensor  | Modbus register |
 | ------------- | ------------- |
@@ -89,17 +91,21 @@ These were previously regular sensors. Automations, dashboards and templates tha
 |Power|0x00001|
 |Preheater enabled|4x00064|
 
+### Fans
+| Fan  | Modbus register |
+| ------------- | ------------- |
+|Exhaust fan[^3]|4x00004 (set), 3x00026 (actual)|
+|Supply fan[^3]|4x00003 (set), 3x00025 (actual)|
+
 ### Numbers
 | Number  | Modbus register |
 | ------------- | ------------- |
-|Max exhaust fan speed ¹|4x00006|
-|Min exhaust fan speed ¹|4x00005|
+|Max exhaust fan speed[^3]|4x00006|
+|Min exhaust fan speed[^3]|4x00005|
 |Night cooling exhaust high limit|4x00021|
 |Night cooling exhaust low limit|4x00022|
 |Night cooling indoor-outdoor diff. limit|4x00020|
 |Setpoint max limit (Comfort)|4x00048|
-
-¹ Only created when the `Enable Fan Control` option is enabled, see [Fan Control](#fan-control).
 
 ## Installation
 
@@ -132,8 +138,9 @@ that the `fan` entities are only available when the `Enable Fan Control` option
 is enabled during the creation of the entry.
 
 > [!CAUTION]
-> This is an advanced feature and should only be used by users that understand the
-> implications of controlling the fans directly. The HERU unit has a built-in control
+> **For qualified technicians only!** The HERU remote control shows this warning when
+> you open the *Installation* menu, where the fan speeds are set. The same applies here:
+> only enable fan control if you understand the consequences. The HERU unit has a built-in control
 > system that manages the fan speeds based on the configured setpoints and environmental
 > conditions. Directly controlling the fans can lead to suboptimal performance or
 > even damage to the unit or your home if not done correctly!

@@ -10,7 +10,7 @@
                     "fan_control": "Enable fan control"
                 },
                 "data_description": {
-                    "fan_control": "⚠️ **WARNING:**\nThe fan control is an advanced feature and should only be used by users that understand it. See the README for more information."
+                    "fan_control": "⚠️ **WARNING: For qualified technicians only!**\nFan control exposes settings that, if set incorrectly, can lead to poor ventilation or damage to the unit or your home. Only enable this if you understand the consequences. See the README for more information."
                 }
             }
         },
