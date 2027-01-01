@@ -430,6 +430,31 @@ HERU_NUMBERS = [
         "unit_of_measurement": "°C",
         "device_class": NumberDeviceClass.TEMPERATURE,
     },
+    {
+        "name": "Away exhaust fan speed",
+        "modbus_address": "4x00005",
+        "scale": 1,
+        # "Min exhaust fan speed, EC" in the register map. The unit sets the
+        # supply fan in away mode from the ratio of the standard fan speeds.
+        # The map allows 0-100; 0 would stop the exhaust fan in away mode.
+        "min_value": 10,
+        "max_value": 100,
+        "icon": ICON_FAN,
+        "unit_of_measurement": "%",
+        "device_class": None,
+    },
+    {
+        "name": "Boost exhaust fan speed",
+        "modbus_address": "4x00006",
+        "scale": 1,
+        # "Max exhaust fan speed, EC" in the register map. The unit sets the
+        # supply fan in boost mode from the ratio of the standard fan speeds.
+        "min_value": 10,
+        "max_value": 100,
+        "icon": ICON_FAN,
+        "unit_of_measurement": "%",
+        "device_class": None,
+    },
 ]
 
 

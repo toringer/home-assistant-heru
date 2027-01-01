@@ -92,6 +92,8 @@ These were previously regular sensors. Automations, dashboards and templates tha
 ### Numbers
 | Number  | Modbus register |
 | ------------- | ------------- |
+|Away exhaust fan speed|4x00005|
+|Boost exhaust fan speed|4x00006|
 |Night cooling exhaust high limit|4x00021|
 |Night cooling exhaust low limit|4x00022|
 |Night cooling indoor-outdoor diff. limit|4x00020|

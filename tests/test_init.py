@@ -89,6 +89,12 @@ async def test_poll_updates_and_recovers(hass, client, setup_entry, freezer) -> 
             },
             ("4x00020", 70),
         ),
+        (
+            "number",
+            "set_value",
+            {"entity_id": "number.heru_boost_exhaust_fan_speed", "value": 75},
+            ("4x00006", 75),
+        ),
     ],
 )
 async def test_writes(
